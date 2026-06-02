@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ร้าน TikTok เติมใจ + วิว</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:#ffe6f0;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  max-width:650px;
+  margin:auto;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+  text-align:center;
+  color:#ff4d88;
+}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#ff4d88;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+}
+
+.result{
+  background:#fff0f5;
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.line-btn{
+  display:block;
+  text-align:center;
+  margin:10px 0;
+  padding:10px;
+  background:#00c300;
+  color:white;
+  border-radius:10px;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>💖 ร้าน TikTok ออโต้ 💖</h2>
+
+<p>💳 โอน: 087-126-9136 (ปริตา)</p>
+
+<a class="line-btn" href="https://line.me/ti/p/XQtGbnmVup" target="_blank">
+💬 ติดต่อแอดมินทางไลน์
+</a>
+
+<hr>
+
+<h3>🛒 เลือกสินค้า</h3>
+
+<input id="uid" placeholder="กรอก UID TikTok">
+
+<select id="type" onchange="calc()">
+
+  <!-- 🟣 เรทหลัก -->
+  <option value="25">เลขที่ 1 500ใจ 800วิว 25฿</option>
+  <option value="35">เลขที่ 2 1,000ใจ 1,500วิว 35฿</option>
+  <option value="50">เลขที่ 3 2,000ใจ 3,000วิว 50฿</option>
+  <option value="70">เลขที่ 4 3,000ใจ 5,000วิว 70฿</option>
+  <option value="100">เลขที่ 5 5,000ใจ 8,000วิว 100฿</option>
+  <option value="150">เลขที่ 6 10,000ใจ 15,000วิว 150฿</option>
+  <option value="250">เลขที่ 7 20,000ใจ 30,000วิว 250฿</option>
+  <option value="500">เลขที่ 8 50,000ใจ 80,000วิว 500฿</option>
+  <option value="900">เลขที่ 9 100,000ใจ 150,000วิว 900฿</option>
+
+  <!-- 🔥 เรทพิเศษ -->
+  <option value="15">เลขที่ 10 30ใจ 150วิว 15฿</option>
+  <option value="20">เลขที่ 11 50ใจ 250วิว 20฿</option>
+  <option value="30">เลขที่ 12 100ใจ 500วิว 30฿</option>
+  <option value="60">เลขที่ 13 1,000ใจ 2,000วิว 60฿</option>
+  <option value="120">เลขที่ 14 3,000ใจ 5,000วิว 120฿</option>
+  <option value="300">เลขที่ 15 10,000ใจ 20,000วิว 300฿</option>
+  <option value="700">เลขที่ 16 30,000ใจ 60,000วิว 700฿</option>
+  <option value="1500">เลขที่ 17 50,000ใจ 120,000วิว 1,500฿</option>
+
+</select>
+
+<input id="qty" type="number" placeholder="ใส่จำนวนที่ต้องการ" oninput="calc()">
+
+<div class="result" id="show">
+💰 ราคารวม: 0 บาท
+</div>
+
+<button onclick="order()">📩 สั่งซื้อ</button>
+
+</div>
+
+<script>
+
+function calc(){
+  let price = document.getElementById("type").value;
+  let qty = document.getElementById("qty").value;
+
+  if(qty == "") qty = 0;
+
+  let total = price * qty;
+
+  document.getElementById("show").innerHTML =
+  "💰 ราคารวม: " + total + " บาท";
+}
+
+function order(){
+  let uid = document.getElementById("uid").value;
+  let type = document.getElementById("type").options[document.getElementById("type").selectedIndex].text;
+  let qty = document.getElementById("qty").value;
+  let price = document.getElementById("type").value;
+  let total = price * qty;
+
+  let msg =
+`🛒 ออเดอร์ใหม่
+------------------
+📌 UID: ${uid}
+📦 สินค้า: ${type}
+🔢 จำนวน: ${qty}
+💰 ราคารวม: ${total} บาท`;
+
+  let lineUrl = "https://line.me/R/msg/text/?" + encodeURIComponent(msg);
+
+  window.open(lineUrl, "_blank");
+}
+
+</script>
+
+</body>
+  </html>
